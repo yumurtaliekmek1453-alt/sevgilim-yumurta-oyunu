@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEKLETMEDEN ÇATLAT!!! ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #ffcce6, #ff99cc, #ff66b2);
+            color: #8b0000;
+            padding: 20px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* SES İZİN EKRANI */
+        #sound-permission {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        #sound-permission h2 {
+            color: #ff66b2;
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff1493;
+        }
+        
+        #sound-permission p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+        
+        #start-btn {
+            background: linear-gradient(to right, #ff4081, #ff79b0);
+            color: white;
+            border: none;
+            padding: 25px 70px;
+            font-size: 1.8em;
+            border-radius: 70px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            box-shadow: 0 15px 35px rgba(255, 64, 129, 0.8);
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        #start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 45px rgba(255, 64, 129, 1);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 35px;
+            padding: 35px;
+            box-shadow: 0 25px 50px rgba(255, 20, 147, 0.3);
+            border: 6px solid #ff66b2;
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .heart-bg {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 105, 180, 0.2);
+            z-index: 0;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        h1 {
+            font-size: 3.2em;
+            margin-bottom: 20px;
+            color: #ff1493;
+            text-shadow: 4px 4px 0px #ff66cc, 0 0 20px rgba(255, 20, 147, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.6em;
+            margin-bottom: 35px;
+            color: #c71585;
+            position: relative;
+            z-index: 1;
+        }
+        
+        #egg-container {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            margin: 35px auto;
+        }
+        
+        .egg {
+            width: 260px;
+            height: 340px;
+            background: linear-gradient(to bottom, #fffaf0 0%, #f8f0e3 30%, #f0e1c6 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            cursor: pointer;
+            position: absolute;
+            top: 25px;
+            left: 20px;
+            box-shadow: 
+                0 20px 40px rgba(139, 69, 19, 0.3),
+                inset 0 -25px 50px rgba(139, 69, 19, 0.15),
+                inset 0 25px 50px rgba(255, 255, 255, 0.95),
+                0 0 0 15px #d2b48c,
+                0 0 0 18px #f5deb3;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .egg:hover {
+            transform: scale(1.1);
+            box-shadow: 0 25px 50px rgba(139, 69, 19, 0.4);
+        }
+        
+        .egg:active {
+            transform: scale(0.98);
+        }
+        
+        .crack {
+            position: absolute;
+            background: linear-gradient(to right, transparent, #8b4513, transparent);
+            border-radius: 50%;
+            opacity: 0;
+            z-index: 11;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+        
+        .crack1 { width: 6px; height: 110px; top: 130px; left: 50%; transform: translateX(-50%) rotate(25deg); }
+        .crack2 { width: 5px; height: 90px; top: 170px; left: 40%; transform: rotate(-15deg); }
+        .crack3 { width: 7px; height: 100px; top: 150px; left: 60%; transform: rotate(5deg); }
+        .crack4 { width: 4px; height: 80px; top: 110px; left: 45%; transform: rotate(45deg); }
+        
+        /* YUMURTA İÇİ - DÜZELTİLDİ (YAZI TAŞMAYACAK) */
+        #egg-inside {
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            background: linear-gradient(45deg, #ffe6f2, #ffccdd, #ffb6c1);
+            border-radius: 50%;
+            top: 80px;
+            left: 30px;
+            display: none;
+            z-index: 5;
+            padding: 20px;
+            box-shadow: 
+                inset 0 0 50px rgba(255, 105, 180, 0.5),
+                0 15px 40px rgba(255, 20, 147, 0.4);
+            border: 10px solid #ff99cc;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: glow 2s infinite alternate;
+            overflow: hidden; /* Taşmayı engelle */
+        }
+        
+        @keyframes glow {
+            from { box-shadow: inset 0 0 50px rgba(255, 105, 180, 0.5), 0 15px 40px rgba(255, 20, 147, 0.4); }
+            to { box-shadow: inset 0 0 70px rgba(255, 105, 180, 0.7), 0 20px 50px rgba(255, 20, 147, 0.6); }
+        }
+        
+        /* MESAJ KONTEYNERİ - DÜZELTİLDİ */
+        #message-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .message {
+            font-size: 1.6em; /* Küçülttük */
+            color: #d5006d;
+            font-weight: bold;
+            margin: 10px 0;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s;
+            line-height: 1.3;
+            max-width: 90%; /* Taşmayı engelle */
+            word-wrap: break-word; /* Uzun kelimeleri böl */
+            overflow-wrap: break-word;
+            padding: 5px;
+        }
+        
+        #counter {
+            font-size: 5em;
+            font-weight: bold;
+            margin: 25px 0;
+            background: linear-gradient(to right, #ff1493, #ff66cc, #ff4081);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 3px 3px 0 #ffb6c1;
+        }
+        
+        #progress-container {
+            width: 85%;
+            height: 25px;
+            background: #ffccdd;
+            border-radius: 12px;
+            margin: 25px auto;
+            overflow: hidden;
+            box-shadow: inset 0 0 15px rgba(139, 0, 0, 0.25);
+        }
+        
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(to right, #ff66b2, #ff1493, #ff4081);
+            border-radius: 12px;
+            transition: width 0.5s ease-out;
+        }
+        
+        #resetBtn {
+            background: linear-gradient(to right, #ff4081, #ff79b0, #ff4081);
+            color: white;
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.5em;
+            border-radius: 70px;
+            cursor: pointer;
+            margin-top: 35px;
+            font-family: inherit;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.6);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #resetBtn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 64, 129, 0.8);
+        }
+        
+        @keyframes eggShake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            25% { transform: translateX(-12px) rotate(-3deg); }
+            75% { transform: translateX(12px) rotate(3deg); }
+        }
+        
+        @keyframes eggBreak {
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            30% { transform: scale(1.15) rotate(8deg); opacity: 1; }
+            70% { transform: scale(1.05) rotate(-5deg); opacity: 1; }
+            100% { transform: scale(0) rotate(20deg); opacity: 0; }
+        }
+        
+        @keyframes crackAppear {
+            0% { opacity: 0; transform: scale(0.3); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes messageAppear {
+            0% { opacity: 0; transform: scale(0.5) rotate(-15deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        
+        #messages-container {
+            margin-top: 45px;
+            padding: 30px;
+            background: linear-gradient(to bottom, #fff5f9, #ffe6f0);
+            border-radius: 30px;
+            border: 4px solid #ffccdd;
+            min-height: 200px;
+            box-shadow: inset 0 0 25px rgba(255, 182, 193, 0.4);
+        }
+        
+        #messages-container h3 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-size: 2em;
+            text-shadow: 2px 2px 0 #ffb6c1;
+        }
+        
+        .message-item {
+            background: white;
+            padding: 20px;
+            margin: 15px;
+            border-radius: 25px;
+            border-left: 10px solid #ff4081;
+            text-align: left;
+            opacity: 0;
+            transform: translateX(-40px);
+            animation: messageAppear 0.7s forwards;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .message-item::before {
+            content: '💖';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5em;
+        }
+        
+        .emoji {
+            font-size: 2em;
+            margin: 0 10px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .sound-control {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background: white;
+            border: 4px solid #ff66b2;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            cursor: pointer;
+            font-size: 2em;
+            z-index: 100;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .sound-control:hover {
+            transform: scale(1.1);
+            background: #fff0f5;
+        }
+        
+        /* EMOJİ KONTEYNERİ */
+        #emoji-container {
+            font-size: 4em;
+            margin-top: 15px;
+            animation: bounce 2s infinite;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 80px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                margin: 15px;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            #egg-container {
+                width: 260px;
+                height: 350px;
+            }
+            
+            .egg {
+                width: 220px;
+                height: 290px;
+                left: 20px;
+            }
+            
+            #egg-inside {
+                width: 200px;
+                height: 200px;
+                top: 70px;
+                left: 30px;
+                padding: 15px;
+            }
+            
+            .message {
+                font-size: 1.4em;
+            }
+            
+            #emoji-container {
+                font-size: 3.5em;
+                height: 70px;
+            }
+            
+            #sound-permission {
+                padding: 15px;
+            }
+            
+            #sound-permission h2 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- SES İZİN EKRANI -->
+    <div id="sound-permission">
+        <h2>🎮 Yumurtayı Çatlat!!! 🎮</h2>
+        <p>🎵 <strong>Ses efektleri ve müzik için izin gerekiyor!</strong><br>
+           Oyunun tam deneyimi için lütfen aşağıdaki butona tıklayın.<br>
+           <em>(Tarayıcılar ses çalmak için ilk tıklamayı bekler)</em></p>
+        <button id="start-btn">🎵 OYUNU BAŞLAT 🎵</button>
+        <p style="margin-top: 30px; color: #ffb6c1; font-size: 1em;">
+            ⚠️ Tıkladığınızda yumurta kırma sesleri ve müzik çalacaktır.
+        </p>
+    </div>
+    
+    <!-- SES KONTROL BUTONU -->
+    <div class="sound-control" id="sound-btn" title="Sesi Aç/Kapat">🔊</div>
+    
+    <!-- ANA OYUN -->
+    <div class="container" id="game-container">
+        <h1>💝  Yumurta Kırma Oyunu 💝</h1>
+        <p class="subtitle">Yumurtayı tıkla, kır ve aşk dolu sürprizleri keşfet!</p>
+        
+        <div id="counter">0</div>
+        <p style="font-size: 1.2em; color: #ff4081;">Tıklama Sayısı</p>
+        
+        <div id="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <p style="color: #666; margin-bottom: 25px; font-size: 1.1em;">10 tıklamada yumurta kırılır</p>
+        
+        <div id="egg-container">
+            <div class="crack crack1"></div>
+            <div class="crack crack2"></div>
+            <div class="crack crack3"></div>
+            <div class="crack crack4"></div>
+            
+            <div class="egg" id="egg"></div>
+            
+            <div id="egg-inside">
+                <div id="message-container">
+                    <div id="surprise-message" class="message"></div>
+                    <div id="emoji-container"></div>
+                </div>
+            </div>
+        </div>
+        
+        <button id="resetBtn">✨ Yeni Yumurta Aç ✨</button>
+        
+        <div id="messages-container">
+            <h3>📜 Keşfettiğin Mesajlar:</h3>
+            <div id="messages-list"></div>
+        </div>
+        
+        <p style="margin-top: 35px; color: #666; font-size: 1em; background: #fff0f5; padding: 20px; border-radius: 20px; border: 2px dashed #ff99cc;">
+            💡 <strong>İpucu:</strong> Yumurtayı ne kadar çok tıklarsan, o kadar çok çatlak oluşur ve daha güzel sürprizler çıkar! Her yumurtada farklı mesajlar var.
+        </p>
+    </div>
+
+    <!-- SES DOSYALARI -->
+    <audio id="crack-sound" preload="auto">
+        <source src="p27abpac63-egg-crack-sfx-3.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="break-sound" preload="auto">
+        <source src="egg-hatch-made-with-Voicemod.mp3" type="audio/mpeg">
+    </audio>
+    
+    <audio id="love-music" preload="auto">
+        <source src="096.The Platters-Only You.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // ELEMENTLER
+        const soundPermission = document.getElementById('sound-permission');
+        const gameContainer = document.getElementById('game-container');
+        const startBtn = document.getElementById('start-btn');
+        const clickCount = document.getElementById('counter');
+        const egg = document.getElementById('egg');
+        const eggInside = document.getElementById('egg-inside');
+        const surpriseMessage = document.getElementById('surprise-message');
+        const emojiContainer = document.getElementById('emoji-container');
+        const resetBtn = document.getElementById('resetBtn');
+        const messagesList = document.getElementById('messages-list');
+        const cracks = document.querySelectorAll('.crack');
+        const progressBar = document.getElementById('progress-bar');
+        const soundBtn = document.getElementById('sound-btn');
+        
+        // SES ELEMENTLERİ
+        const crackSound = document.getElementById('crack-sound');
+        const breakSound = document.getElementById('break-sound');
+        const loveMusic = document.getElementById('love-music');
+        
+        // OYUN DEĞİŞKENLERİ
+        let count = 0;
+        let isBroken = false;
+        let isSoundOn = true;
+        
+        // SEVGİ MESAJLARI (daha kısa mesajlar)
+        const loveMessages = [
+            { text: "Seni seviyorum! 💕", emoji: "❤️" },
+            { text: "Dünyamsın! 🌍", emoji: "✨" },
+            { text: "En güzel yıldızım! ⭐", emoji: "🌟" },
+            { text: "Kalp atışım! 💓", emoji: "💘" },
+            { text: "Hayatımın anlamı! 💖", emoji: "🥰" },
+            { text: "Cennetimsin! 😇", emoji: "🌹" },
+            { text: "Her şeyimsin! 💞", emoji: "💍" },
+            { text: "Gülüşün dünyam! 🌸", emoji: "😊" },
+            { text: "Aşkımsın! 💑", emoji: "💏" },
+            { text: "Sonsuza dek! ♾️", emoji: "💒" },
+            { text: "Bir tanemsin! 💝", emoji: "🎁" },
+            { text: "Hayatım! 🌈", emoji: "☀️" },
+            { text: "Tek sevdiğim! 💘", emoji: "🎯" },
+            { text: "Rüyam! 💭", emoji: "🌙" },
+            { text: "Tüm kalbimle! 💖", emoji: "💌" }
+        ];
+        
+        // MESAJLARI KARIŞTIR
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        let shuffledMessages = shuffleArray([...loveMessages]);
+        let messageIndex = 0;
+        
+        // OYUNU BAŞLAT
+        startBtn.addEventListener('click', function() {
+            testAudio();
+            soundPermission.style.display = 'none';
+            gameContainer.style.display = 'block';
+            addHearts();
+            
+            setTimeout(() => {
+                addMessageToList("Yumurtayı tıkla! 🎮", "🎉");
+            }, 1000);
+        });
+        
+        // SES TESTİ
+        function testAudio() {
+            try {
+                crackSound.volume = 0.3;
+                breakSound.volume = 0.5;
+                loveMusic.volume = 0.7;
+                
+                setTimeout(() => {
+                    if (isSoundOn) {
+                        crackSound.currentTime = 0;
+                        crackSound.play().catch(e => console.log("Ses testi başarısız"));
+                    }
+                }, 300);
+            } catch (e) {
+                console.log("Ses başlatılamadı:", e);
+            }
+        }
+        
+        // SES KONTROLÜ
+        soundBtn.addEventListener('click', function() {
+            isSoundOn = !isSoundOn;
+            soundBtn.textContent = isSoundOn ? "🔊" : "🔇";
+            soundBtn.title = isSoundOn ? "Sesi Kapat" : "Sesi Aç";
+            
+            if (!isSoundOn) {
+                loveMusic.pause();
+            } else {
+                testAudio();
+            }
+        });
+        
+        // YUMURTAYA TIKLAMA
+        egg.addEventListener('click', function() {
+            if (isBroken) return;
+            
+            count++;
+            clickCount.textContent = count;
+            
+            const progress = (count / 10) * 100;
+            progressBar.style.width = `${progress}%`;
+            
+            egg.style.animation = 'none';
+            setTimeout(() => {
+                egg.style.animation = 'eggShake 0.4s';
+            }, 10);
+            
+            if (count >= 2) cracks[0].style.opacity = 0.6;
+            if (count >= 4) cracks[1].style.opacity = 0.7;
+            if (count >= 6) {
+                cracks[2].style.opacity = 0.8;
+                cracks[2].style.animation = 'crackAppear 0.5s forwards';
+            }
+            if (count >= 8) {
+                cracks[3].style.opacity = 0.9;
+                cracks[3].style.animation = 'crackAppear 0.5s forwards';
+            }
+            
+            if (isSoundOn) {
+                crackSound.currentTime = 0;
+                crackSound.play().catch(e => console.log("Ses çalınamadı"));
+            }
+            
+            if (count >= 10) {
+                breakEgg();
+            }
+        });
+        
+        // YUMURTAYI KIRMA
+        function breakEgg() {
+            isBroken = true;
+            
+            egg.style.animation = 'eggBreak 1.2s forwards';
+            
+            cracks.forEach(crack => {
+                crack.style.opacity = 1;
+                crack.style.animation = 'crackAppear 0.6s forwards';
+            });
+            
+            if (isSoundOn) {
+                setTimeout(() => {
+                    breakSound.currentTime = 0;
+                    breakSound.play().catch(e => console.log("Ses çalınamadı"));
+                }, 400);
+                
+                setTimeout(() => {
+                    loveMusic.currentTime = 0;
+                    loveMusic.play().catch(e => console.log("Müzik çalınamadı"));
+                }, 1500);
+            }
+            
+            setTimeout(() => {
+                egg.style.display = 'none';
+                eggInside.style.display = 'flex';
+                
+                cracks.forEach(crack => {
+                    crack.style.display = 'none';
+                });
+                
+                const message = shuffledMessages[messageIndex % shuffledMessages.length];
+                surpriseMessage.textContent = message.text;
+                emojiContainer.textContent = message.emoji;
+                
+                addMessageToList(message.text, message.emoji);
+                
+                setTimeout(() => {
+                    surpriseMessage.style.animation = 'messageAppear 1.2s forwards';
+                    emojiContainer.style.animation = 'messageAppear 1.2s 0.3s forwards';
+                }, 400);
+                
+                messageIndex++;
+            }, 1200);
+        }
+        
+        // MESAJI LİSTEYE EKLE
+        function addMessageToList(text, emoji) {
+            const messageItem = document.createElement('div');
+            messageItem.className = 'message-item';
+            messageItem.innerHTML = `
+                <span class="emoji">${emoji}</span>
+                <strong style="color: #ff4081;">${text}</strong>
+                <span style="float: right; color: #ff66b2; font-size: 0.9em; margin-top: 5px;">
+                    ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                </span>
+            `;
+            
+            setTimeout(() => {
+                messagesList.prepend(messageItem);
+                
+                if (messagesList.children.length > 6) {
+                    messagesList.removeChild(messagesList.lastChild);
+                }
+            }, 600);
+        }
+        
+        // SIFIRLAMA BUTONU
+        resetBtn.addEventListener('click', function() {
+            count = 0;
+            isBroken = false;
+            
+            clickCount.textContent = count;
+            progressBar.style.width = '0%';
+            
+            egg.style.display = 'block';
+            egg.style.animation = 'none';
+            egg.style.transform = 'scale(1) rotate(0deg)';
+            egg.style.opacity = 1;
+            
+            eggInside.style.display = 'none';
+            surpriseMessage.style.opacity = 0;
+            surpriseMessage.style.transform = 'scale(0.8)';
+            surpriseMessage.style.animation = '';
+            emojiContainer.style.animation = '';
+            
+            cracks.forEach(crack => {
+                crack.style.display = 'block';
+                crack.style.opacity = 0;
+                crack.style.animation = '';
+            });
+            
+            loveMusic.pause();
+            loveMusic.currentTime = 0;
+            
+            if (messageIndex >= shuffledMessages.length * 0.8) {
+                shuffledMessages = shuffleArray([...loveMessages]);
+                messageIndex = 0;
+            }
+            
+            resetBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                resetBtn.style.transform = 'scale(1)';
+            }, 200);
+        });
+        
+        // DEKORATİF KALPLER EKLE
+        function addHearts() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = ['❤️', '💖', '💗', '💓', '💞', '💕'][Math.floor(Math.random() * 6)];
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `${Math.random() * 100}%`;
+                heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                heart.style.opacity = Math.random() * 0.25 + 0.05;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                container.appendChild(heart);
+            }
+        }
+        
+        // SAYFA YÜKLENDİĞİNDE
+        window.onload = function() {
+            gameContainer.style.display = 'none';
+            
+            crackSound.volume = 0.3;
+            breakSound.volume = 0.5;
+            loveMusic.volume = 0.7;
+            loveMusic.loop = true;
+            
+            console.log("Oyun hazır! Ses dosyaları: crack.mp3, break.mp3, love.mp3");
+        };
+    </script>
+</body>
+</html>
